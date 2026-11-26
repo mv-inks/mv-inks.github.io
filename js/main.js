@@ -285,6 +285,28 @@
     });
   }
 
+  // --- Naechste freie Termine + Wunschmonat-Liste (Idris 26.11.2026) ---
+  // Immer ab heute + ERSTER_WUNSCHMONAT Monate: wirkt ausgebucht, nie ein
+  // vergangener Monat. Wer frueher will, waehlt "So frueh wie moeglich".
+  // Gleicher Wert wie im Formular von Pain Made Pretty (BookingForm.tsx).
+  var ERSTER_WUNSCHMONAT = 3;
+  var monatsSprache = document.documentElement.lang === 'en' ? 'en-GB' : 'de-DE';
+  function monatAb(versatz) {
+    var heute = new Date();
+    var d = new Date(heute.getFullYear(), heute.getMonth() + versatz, 1);
+    return d.toLocaleDateString(monatsSprache, { month: 'long', year: 'numeric' });
+  }
+  document.querySelectorAll('[data-ab-monat]').forEach(function (el) {
+    el.textContent = monatAb(ERSTER_WUNSCHMONAT);
+  });
+  var monatsListe = document.getElementById('wunschmonat');
+  if (monatsListe) {
+    for (var m = 0; m < 12; m++) {
+      var name = monatAb(ERSTER_WUNSCHMONAT + m);
+      monatsListe.add(new Option(name, name));
+    }
+  }
+
   // --- Portfolio Tabs (Meine Arbeiten / Wanna Do's) ---
   var portfolioTabs = document.querySelectorAll('.portfolio-tab');
   portfolioTabs.forEach(function(tab) {
