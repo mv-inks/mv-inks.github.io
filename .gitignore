@@ -1,5 +1,17 @@
-ANLEITUNG.md
-STATUS.md
-PROJEKT-STATUS.txt
-instagram-content-kalender.md
+# Dieses Repo ist ÖFFENTLICH (GitHub Pages). Hier hinein nur, was die Website ausliefert.
+# Interne Papiere, Rohfotos, Strategien, STATUS: ~/Developer/mvinks-intern + Work-Platte.
+*.md
+*.txt
+!robots.txt
+*.pptx
+*.docx
+*.pdf
+*.zip
+*.bundle
 .DS_Store
+._*
+.claude/
+dateien mavie/
+build-*.js
+create-*.js
+node_modules/
